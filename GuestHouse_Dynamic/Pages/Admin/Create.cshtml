@@ -1,0 +1,55 @@
+﻿@page
+@model GuestHouse_Dynamic.Pages.Admin.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>PropertyListing</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="PropertyListing.Name" class="control-label"></label>
+                <input asp-for="PropertyListing.Name" class="form-control" aria-required="true"/>
+                <span asp-validation-for="PropertyListing.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropertyListing.Description" class="control-label"></label>
+                <input asp-for="PropertyListing.Description" class="form-control" />
+                <span asp-validation-for="PropertyListing.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropertyListing.PricePerNight" class="control-label"></label>
+                <input asp-for="PropertyListing.PricePerNight" class="form-control" />
+                <span asp-validation-for="PropertyListing.PricePerNight" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropertyListing.ImageUrl" class="control-label"></label>
+                <input asp-for="PropertyListing.ImageUrl" class="form-control" />
+                <span asp-validation-for="PropertyListing.ImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropertyListing.Capacity" class="control-label"></label>
+                <input asp-for="PropertyListing.Capacity" class="form-control" />
+                <span asp-validation-for="PropertyListing.Capacity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
