@@ -1,20 +1,26 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using GuestHouse_Dynamic.Data;
+using GuestHouse_Dynamic.Models;
 
 namespace GuestHouse_Dynamic.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
+        private readonly ApplicationDbContext _context;
 
-        public IndexModel(ILogger<IndexModel> logger)
+        public IndexModel(ApplicationDbContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
-        public void OnGet()
-        {
+        // This list will hold the rooms we fetch from the database
+        public IList<PropertyListing> Rooms { get; set; } = default!;
 
+        public async Task OnGetAsync()
+        {
+            // Go to the database and get all rooms
+            Rooms = await _context.Properties.ToListAsync();
         }
     }
 }
