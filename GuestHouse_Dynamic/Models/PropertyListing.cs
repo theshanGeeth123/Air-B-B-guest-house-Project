@@ -6,15 +6,23 @@ namespace GuestHouse_Dynamic.Models
     {
         public int Id { get; set; }
 
+        [Required(ErrorMessage = "Please enter a name for the room.")]
+        [StringLength(60, MinimumLength = 3, ErrorMessage = "Name must be between 3 and 60 characters")]
+        public string Name { get; set; }
+
         [Required]
-        public string Name { get; set; } = string.Empty; // e.g., "The Bilbo Suite"
+        public string Description { get; set; }
 
-        public string Description { get; set; } = string.Empty;
-
+        [Required]
+        [Range(0.01, 10000.00, ErrorMessage = "Price must be greater than 0")]
+        [DataType(DataType.Currency)]
         public decimal PricePerNight { get; set; }
 
-        public string ImageUrl { get; set; } = string.Empty; // e.g., "bedroom.jpg"
+        [Required(ErrorMessage = "Please provide an image filename or URL.")]
+        public string ImageUrl { get; set; }
 
-        public int Capacity { get; set; } // How many people can sleep here
+        [Required]
+        [Range(1, 20, ErrorMessage = "Capacity must be between 1 and 20 people")]
+        public int Capacity { get; set; }
     }
 }
