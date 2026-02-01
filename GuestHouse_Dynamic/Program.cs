@@ -1,4 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using GuestHouse_Dynamic.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// --- 1. Database Configuration (ADDED) ---
+// This reads the "DefaultConnection" string from appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// This registers your database context so the app can use it
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
+// ------------------------------------------
 
 // Add services to the container.
 builder.Services.AddRazorPages();
