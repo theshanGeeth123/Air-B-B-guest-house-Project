@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - The Shire Retreat</title>
+
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">The Shire Retreat</div>
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a asp-page="/Index">Home</a></li>
+                    <li><a asp-page="/About">About & Gallery</a></li>
+                    <li><a asp-page="/Contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 The Shire Retreat. Student ID: J123456</p>
+            <p><small>Dynamic Web Application - Assessment 2</small></p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

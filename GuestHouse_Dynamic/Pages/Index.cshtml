@@ -1,0 +1,35 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section id="hero" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero.jpg'); background-size: cover; background-position: center; color: white; padding: 100px 0;">
+    <div class="container">
+        <div class="hero-content" style="max-width: 600px;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Escape to Middle Earth</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; line-height: 1.6;">
+                Step into a world of magic and comfort. Experience the tranquility of the Shire with our authentic earth-sheltered lodgings.
+            </p>
+            <a asp-page="/Contact" class="btn" style="background-color: #27ae60; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Book Your Stay</a>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="container" style="padding: 2rem 0; text-align: center;">
+    <h2>Why Stay With Us?</h2>
+    <div class="feature-grid" style="display: flex; gap: 20px; margin-top: 20px;">
+        <div class="feature-card" style="background: #fff; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3>Themed Rooms</h3>
+            <p>Sleep in round-door rooms with authentic wooden decor.</p>
+        </div>
+        <div class="feature-card" style="background: #fff; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3>Local Cuisine</h3>
+            <p>Enjoy second breakfast and afternoon tea daily.</p>
+        </div>
+        <div class="feature-card" style="background: #fff; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h3>Nature Walks</h3>
+            <p>Explore the surrounding gardens and walking trails.</p>
+        </div>
+    </div>
+</section>

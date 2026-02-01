@@ -1,0 +1,38 @@
+﻿@page
+@model GuestHouse_Dynamic.Pages.AboutModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<main class="container">
+    <section id="about-intro" style="text-align: center; padding: 2rem 0;">
+        <h1>Our Story</h1>
+        <p>Founded in 2024, The Shire Retreat was built to bring the magic of fantasy literature to life.</p>
+    </section>
+
+    <section id="gallery">
+        <h2>Guest House Gallery</h2>
+        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+
+            <figure class="gallery-item" style="border: 1px solid #ddd; padding: 10px;">
+                <img src="~/images/bedroom.jpg" alt="Hobbit Bedroom" style="width: 100%; border-radius: 3px;">
+                <figcaption>Fig 1. The Bilbo Suite.</figcaption>
+            </figure>
+
+            <figure class="gallery-item" style="border: 1px solid #ddd; padding: 10px;">
+                <img src="~/images/garden.jpg" alt="Gardens" style="width: 100%; border-radius: 3px;">
+                <figcaption>Fig 2. The Morning Gardens.</figcaption>
+            </figure>
+
+            <figure class="gallery-item" style="border: 1px solid #ddd; padding: 10px;">
+                <img src="~/images/dining.jpg" alt="Dining Hall" style="width: 100%; border-radius: 3px;">
+                <figcaption>Fig 3. The Feast Hall.</figcaption>
+            </figure>
+
+            <figure class="gallery-item" style="border: 1px solid #ddd; padding: 10px;">
+                <img src="~/images/library.jpg" alt="Library" style="width: 100%; border-radius: 3px;">
+                <figcaption>Fig 4. The Wizard's Library.</figcaption>
+            </figure>
+        </div>
+    </section>
+</main>
