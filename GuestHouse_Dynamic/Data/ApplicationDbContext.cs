@@ -1,17 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using GuestHouse_Dynamic.Models;
-using System.Collections.Generic;
 
 namespace GuestHouse_Dynamic.Data
 {
-    public class ApplicationDbContext : DbContext
+    // We change 'DbContext' to 'IdentityDbContext' to add User security features
+    public class ApplicationDbContext : IdentityDbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
         }
 
-        // This line tells the database: "Create a table called Properties based on my Model"
         public DbSet<PropertyListing> Properties { get; set; }
     }
 }
