@@ -7,38 +7,53 @@
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <div class="container">
-            <div class="logo">The Shire Retreat</div>
-            <nav aria-label="Main Navigation" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md navbar-dark">
+            <div class="container">
 
-                <ul style="display: flex; list-style: none; gap: 20px; margin: 0; padding: 0;">
-                    <li><a asp-page="/Index">Home</a></li>
-                    <li><a asp-page="/About">About & Gallery</a></li>
-                    <li><a asp-page="/Contact">Contact Us</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Index">Admin Panel</a>
-                    </li>
-                </ul>
+                <a class="navbar-brand brand-logo" asp-page="/Index">The Shire Retreat</a>
 
-                <partial name="_LoginPartial" />
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-            </nav>
-        </div>
+                <div class="collapse navbar-collapse" id="mainNav">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/About">About & Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Contact">Contact Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link admin-link" asp-page="/Admin/Index">Admin Panel</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main role="main">
+    <main role="main" class="main-content">
         @RenderBody()
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 The Shire Retreat. Student ID: J123456</p>
-            <p><small>Dynamic Web Application - Assessment 2</small></p>
+            <p>&copy; 2026 The Shire Retreat</p>
+            <p class="student-id">Student ID: J123456 | Dynamic Web Application</p>
         </div>
     </footer>
 
