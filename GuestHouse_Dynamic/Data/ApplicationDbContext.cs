@@ -13,5 +13,7 @@ namespace GuestHouse_Dynamic.Data
         }
 
         public DbSet<PropertyListing> Properties { get; set; }
+
+        public DbSet<GuestMessage> GuestMessages { get; set; }
     }
 }

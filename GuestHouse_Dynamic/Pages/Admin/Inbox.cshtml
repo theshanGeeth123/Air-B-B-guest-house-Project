@@ -1,0 +1,49 @@
+﻿@page
+@model GuestHouse_Dynamic.Pages.Admin.InboxModel
+@{
+    ViewData["Title"] = "Guest Messages";
+    Layout = "_Layout";
+}
+
+<div class="container" style="padding-top: 20px;">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>📥 Guest Inbox</h2>
+        <a asp-page="/Admin/Index" class="btn btn-secondary">Back to Admin Panel</a>
+    </div>
+    <hr />
+
+    @if (Model.Messages.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            You have no new messages.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th style="width: 50%;">Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var msg in Model.Messages)
+                {
+                    <tr>
+                        <td>@msg.DateSent.ToShortDateString()</td>
+                        <td>@msg.Name</td>
+                        <td>
+                            <a href="mailto:@msg.Email" style="text-decoration: none; font-weight: bold;">
+                                @msg.Email
+                            </a>
+                        </td>
+                        <td>@msg.Message</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
