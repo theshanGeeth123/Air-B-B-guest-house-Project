@@ -1,22 +1,451 @@
-html {
-  font-size: 14px;
-}
+﻿/* =========================================
+   THE SHIRE THEME - Professional & Rustic
+   ========================================= */
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* 1. Global Typography & Background */
 body {
-  margin-bottom: 60px;
+    background-color: #f9f7f2; /* Cream/Parchement color */
+    color: #4a4a4a; /* Dark Grey (softer than black) */
+    font-family: 'Georgia', 'Times New Roman', serif; /* Classic Serif Font */
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #2e3b2a; /* Deep Forest Green */
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* 2. Navigation Bar (Deep Green) */
+.navbar {
+    background-color: #2c3e2e !important; /* Forest Green */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .nav-link {
+    color: #f1e4d1 !important; /* Gold/Cream Text */
+    font-weight: 600;
+}
+
+    .nav-link:hover {
+        color: #ffd700 !important; /* Gold on Hover */
+    }
+
+/* 3. Buttons (Wood & Earth Tones) */
+.btn-primary {
+    background-color: #8b5a2b; /* Wood Brown */
+    border-color: #8b5a2b;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        background-color: #6d4621; /* Darker Wood */
+        transform: translateY(-2px); /* Slight lift effect */
+    }
+
+.btn-success {
+    background-color: #4a6c4f; /* Sage Green */
+    border-color: #4a6c4f;
+}
+
+    .btn-success:hover {
+        background-color: #3a553e;
+    }
+
+/* 4. Cards (The Room Listings) */
+.card {
+    border: none;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Soft, professional shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+    .card:hover {
+        transform: translateY(-5px); /* Lifts up when you hover */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover; /* Ensures images don't stretch */
+    border-bottom: 3px solid #8b5a2b; /* Wood accent line under image */
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    color: #8b5a2b; /* Wood Brown Title */
+    font-size: 1.4rem;
+}
+
+/* 5. Tables (For Admin Inbox) */
+.table {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+    .table thead {
+        background-color: #2c3e2e; /* Forest Green Header */
+        color: #f1e4d1;
+    }
+
+/* 6. Footer */
+footer {
+    background-color: #262626;
+    color: #aaa;
+    margin-top: 50px;
+    padding: 20px 0;
+    border-top: 5px solid #8b5a2b;
+}
+
+
+/* new */
+
+/* Admin Dashboard Styles */
+.admin-container {
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #3498db;
+}
+
+.admin-header h1 {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-info {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #2573a7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 184, 148, 0.2);
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #00a085 0%, #008f77 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 184, 148, 0.3);
+}
+
+.btn-primary::before {
+    content: "+";
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.btn-info::before {
+    content: "✉";
+    font-size: 1rem;
+}
+
+/* Table Styling */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 1rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.table thead {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+}
+
+.table thead th {
+    color: white;
+    font-weight: 500;
+    padding: 1.25rem 1rem;
+    text-align: left;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+.table thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.table thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #ecf0f1;
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table tbody td {
+    padding: 1.25rem 1rem;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* Specific Column Styling */
+.table tbody td:nth-child(1) { /* Name */
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.table tbody td:nth-child(2) { /* Description */
+    color: #7f8c8d;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table tbody td:nth-child(3) { /* Price */
+    font-weight: 600;
+    color: #27ae60;
+    font-size: 1.1rem;
+}
+
+.table tbody td:nth-child(3)::before {
+    content: "$";
+    font-size: 0.9rem;
+    margin-right: 2px;
+    opacity: 0.8;
+}
+
+.table tbody td:nth-child(4) { /* Image URL */
+    color: #3498db;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table tbody td:nth-child(5) { /* Capacity */
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.table tbody td:nth-child(5)::after {
+    content: " guests";
+    font-size: 0.8rem;
+    color: #95a5a6;
+    margin-left: 4px;
+}
+
+/* Action Buttons in Table */
+.table tbody td:last-child {
+    min-width: 200px;
+}
+
+.action-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.action-links a {
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.action-links a:nth-child(1) { /* Edit */
+    color: #3498db;
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.action-links a:nth-child(1):hover {
+    background: #3498db;
+    color: white;
+}
+
+.action-links a:nth-child(2) { /* Details */
+    color: #9b59b6;
+    background: rgba(155, 89, 182, 0.1);
+}
+
+.action-links a:nth-child(2):hover {
+    background: #9b59b6;
+    color: white;
+}
+
+.action-links a:nth-child(3) { /* Delete */
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.action-links a:nth-child(3):hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-active {
+    background-color: #2ecc71;
+    box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.2);
+}
+
+.status-inactive {
+    background-color: #e74c3c;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .table {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 1rem;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .btn-primary, .btn-info {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .action-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Animation for new rows */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table tbody tr {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Empty State */
+.table-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #95a5a6;
+}
+
+.table-empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.table-empty-state h3 {
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+}
+
+.table-empty-state p {
+    margin-bottom: 1.5rem;
 }

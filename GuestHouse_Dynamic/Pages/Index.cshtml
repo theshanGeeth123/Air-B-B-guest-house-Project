@@ -4,51 +4,52 @@
     ViewData["Title"] = "Home";
 }
 
-<section id="hero" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero.jpg'); background-size: cover; background-position: center; color: white; padding: 100px 0;">
+<link rel="stylesheet" href="~/css/home.css" />
+
+<section id="hero">
     <div class="container">
-        <div class="hero-content" style="max-width: 600px;">
-            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Escape to Middle Earth</h1>
-            <p style="font-size: 1.2rem; margin-bottom: 30px; line-height: 1.6;">
+        <div class="hero-content">
+            <h1 class="hero-title">Escape to Middle Earth</h1>
+            <p class="hero-text">
                 Step into a world of magic and comfort. Experience the tranquility of the Shire with our authentic earth-sheltered lodgings.
             </p>
-            <a asp-page="/Contact" class="btn" style="background-color: #27ae60; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Book Your Stay</a>
+            <a asp-page="/Contact" class="btn-book">Book Your Stay</a>
         </div>
     </div>
 </section>
 
-<section id="rooms" class="container" style="padding: 2rem 0;">
+<section id="rooms" class="container">
 
-    <div style="text-align: center; margin-bottom: 30px;">
+    <div class="search-container">
         <form method="get" style="display: inline-block;">
-            <input type="text" name="SearchString" value="@Model.SearchString" placeholder="Search rooms..." style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;" />
-            <button type="submit" style="padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 5px;">Search</button>
-            <a asp-page="./Index" style="margin-left: 10px; color: #666; text-decoration: none;">Clear</a>
+            <input type="text" name="SearchString" value="@Model.SearchString" class="search-input" placeholder="Search rooms..." />
+            <button type="submit" class="search-btn">Search</button>
+            <a asp-page="./Index" class="clear-link">Clear</a>
         </form>
     </div>
 
     <h2 style="text-align: center; margin-bottom: 30px;">Our Current Lodgings</h2>
 
-    <div class="room-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-
+    <div class="room-grid">
         @foreach (var room in Model.Rooms)
         {
-            <div class="room-card" style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div class="room-card">
                 @if (room.ImageUrl.StartsWith("http"))
                 {
-                    <img src="@room.ImageUrl" alt="@room.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <img src="@room.ImageUrl" alt="@room.Name" class="room-img">
                 }
                 else
                 {
-                    <img src="~/images/@room.ImageUrl" alt="@room.Name" style="width: 100%; height: 200px; object-fit: cover;">
+                    <img src="~/images/@room.ImageUrl" alt="@room.Name" class="room-img">
                 }
 
-                <div class="card-body" style="padding: 15px;">
+                <div class="card-body">
                     <h3 style="color: #2c3e50;">@room.Name</h3>
                     <p style="color: #666;">@room.Description</p>
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-                        <span style="font-weight: bold; color: #27ae60; font-size: 1.2rem;">£@room.PricePerNight / night</span>
-                        <span style="background: #eee; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;">Sleeps: @room.Capacity</span>
+                        <span class="room-price">£@room.PricePerNight / night</span>
+                        <span class="room-capacity">Sleeps: @room.Capacity</span>
                     </div>
                 </div>
             </div>
@@ -60,6 +61,5 @@
                 <p>No rooms found matching your search. <a asp-page="./Index">Clear filter</a></p>
             </div>
         }
-
     </div>
 </section>
